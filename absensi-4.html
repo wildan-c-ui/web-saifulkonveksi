@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar Hadir Saiful Konveksi</title>
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #e67e22;
+            --light: #ecf0f1;
+            --success: #27ae60;
+            --danger: #c0392b;
+        }
+
+        .link-kembali {
+            color: white;
+            text-decoration: none;
+        }
+
+        .link-kembali:visited {
+            color: white;
+        }
+
+        .link-kembali:hover {
+            color: #ddd;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6;
+            margin: 0;
+            padding: 0;
+            color: #333;
+        }
+
+        /* Header Styling */
+        header {
+            background-color: var(--primary);
+            color: white;
+            padding: 1rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 1.5rem;
+        }
+
+        header .date-time {
+            text-align: right;
+            font-size: 0.9rem;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1000px;
+            margin: 20px auto;
+            padding: 0 20px;
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            border-bottom: 2px solid #ddd;
+            margin-bottom: 20px;
+        }
+
+        .tab-link {
+            padding: 10px 20px;
+            background-color: transparent;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            color: #666;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .tab-link.active, .tab-link:hover {
+            color: var(--primary);
+            border-bottom-color: var(--secondary);
+            font-weight: bold;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Cards & Sections */
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            margin-bottom: 20px;
+        }
+
+        .card h2 {
+            margin-top: 0;
+            color: var(--primary);
+            font-size: 1.2rem;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+        }
+
+        /* Forms */
+        .form-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        input[type="text"] {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+
+        button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: opacity 0.2s;
+        }
+
+        button:hover { opacity: 0.9; }
+
+        .btn-primary { background-color: var(--primary); color: white; }
+        .btn-success { background-color: var(--success); color: white; }
+        .btn-danger { background-color: var(--danger); color: white; }
+        .btn-warning { background-color: var(--secondary); color: white; }
+
+        /* Tailor List (Attendance View) */
+        .tailor-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+            background: white;
+        }
+
+        .tailor-row:last-child { border-bottom: none; }
+
+        .tailor-info h3 { margin: 0 0 5px 0; font-size: 1rem; }
+        .tailor-info p { margin: 0; font-size: 0.85rem; color: #666; }
+
+        .status-badge {
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+        .status-in { background: #e8f5e9; color: #2e7d32; }
+        .status-out { background: #ffebee; color: #c62828; }
+
+        .actions { display: flex; gap: 10px; }
+
+        /* Table (History View) */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th { background-color: var(--light); }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .form-group { flex-direction: column; }
+            .tailor-row { flex-direction: column; gap: 10px; align-items: flex-start; }
+            .actions { width: 100%; }
+            .actions button { flex: 1; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div>
+        <h1>🧵 Saiful Konveksi</h1>
+    </div>
+    <div class="date-time">
+        <div id="currentDate"></div>
+        <div id="currentTime" style="font-weight: bold; font-size: 1.2rem;"></div>
+        <a href="stock-bahan.html" class="link-kembali">Kembali</a>
+    </div>
+    
+</header>
+
+<div class="container">
+    
+    <!-- Navigation Tabs -->
+    <div class="tabs">
+        <button class="tab-link active" onclick="openTab(event, 'AttendanceTab')">Absensi</button>
+        <button class="tab-link" onclick="openTab(event, 'ManageTab')">Manajemen Karyawan</button>
+        <button class="tab-link" onclick="openTab(event, 'HistoryTab')">Riwayat</button>
+    </div>
+
+    <!-- Tab 1: Attendance -->
+    <div id="AttendanceTab" class="tab-content active">
+        <div class="card">
+            <h2>Status Karyawan</h2>
+            <div id="tailorList">
+                <!-- Tailor rows will be injected here -->
+                <p style="color:#888; text-align:center;">Tidak ada karyawan. Pergi ke'Manajemen Karyawan' untuk menambahkan karyawan.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tab 2: Manage Tailors -->
+    <div id="ManageTab" class="tab-content">
+        <div class="card">
+            <h2>Tambahkan Karwayan Baru</h2>
+            <div class="form-group">
+                <input type="text" id="newTailorName" placeholder="Enter Tailor Name">
+                <button class="btn-primary" onclick="addTailor()">Tambahkan Karyawan</button>
+            </div>
+        </div>
+        <div class="card">
+            <h2>Hapus Karyawan</h2>
+            <div id="removeTailorList">
+                <!-- Removal buttons go here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Tab 3: History -->
+    <div id="HistoryTab" class="tab-content">
+        <div class="card">
+            <h2>Riwayat Daftar hadir</h2>
+            <div style="overflow-x: auto;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nama</th>
+                            <th>Tanggal</th>
+                            <th>Masuk</th>
+                            <th>Keluar</th>
+                        </tr>
+                    </thead>
+                    <tbody id="historyTableBody">
+                        <!-- History rows go here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    // --- Data Storage ---
+    // We use localStorage so data persists even if you close the browser
+    
+    // Helper to get data
+    const getData = (key) => JSON.parse(localStorage.getItem(key)) || [];
+    // Helper to save data
+    const saveData = (key, data) => localStorage.setItem(key, JSON.stringify(data));
+
+    // Initialize Data Keys
+    let tailors = getData('tailors'); // List of tailor names
+    let records = getData('records'); // Attendance logs
+    let activeSessions = getData('activeSessions'); // Who is currently clocked in
+
+    // --- Core Functions ---
+
+    // 1. Add a new tailor
+    function addTailor() {
+        const nameInput = document.getElementById('newTailorName');
+        const name = nameInput.value.trim();
+        
+        if (name) {
+            tailors.push(name);
+            saveData('tailors', tailors);
+            nameInput.value = '';
+            renderAll();
+        } else {
+            alert("Please enter a name.");
+        }
+    }
+
+    // 2. Remove a tailor
+    function removeTailor(index) {
+        if(confirm("Are you sure you want to remove this tailor?")) {
+            tailors.splice(index, 1);
+            saveData('tailors', tailors);
+            renderAll();
+        }
+    }
+
+    // 3. Clock In
+    function clockIn(name) {
+        const now = new Date();
+        const sessionId = Date.now(); // Unique ID for this session
+
+        // Create active session
+        const session = {
+            id: sessionId,
+            name: name,
+            date: formatDate(now),
+            timeIn: formatTime(now)
+        };
+        
+        activeSessions.push(session);
+        saveData('activeSessions', activeSessions);
+        renderAll();
+    }
+
+    // 4. Clock Out
+    function clockOut(sessionId) {
+        const now = new Date();
+        // Find the session
+        const sessionIndex = activeSessions.findIndex(s => s.id === sessionId);
+        
+        if (sessionIndex > -1) {
+            const session = activeSessions[sessionIndex];
+            
+            // Create a permanent record
+            const record = {
+                name: session.name,
+                date: session.date,
+                timeIn: session.timeIn,
+                timeOut: formatTime(now)
+            };
+            
+            records.push(record);
+            saveData('records', records);
+            
+            // Remove from active sessions
+            activeSessions.splice(sessionIndex, 1);
+            saveData('activeSessions', activeSessions);
+            
+            renderAll();
+        }
+    }
+
+    // --- Rendering Functions ---
+
+    function renderAll() {
+        renderTailorList();
+        renderManageList();
+        renderHistory();
+    }
+
+    // Renders the main Attendance tab
+    function renderTailorList() {
+        const list = document.getElementById('tailorList');
+        list.innerHTML = '';
+
+        if (tailors.length === 0) {
+            list.innerHTML = '<p style="color:#888; text-align:center;">Tidak ada karyawan. pergi ke \'Manajemen Karyawan\' untuk menambahkan karyawan.</p>';
+            return;
+        }
+
+        tailors.forEach(name => {
+            // Check if this tailor has an active session
+            const activeSession = activeSessions.find(s => s.name === name);
+            const isClockedIn = !!activeSession;
+
+            const div = document.createElement('div');
+            div.className = 'tailor-row';
+            
+            let buttonHtml = '';
+            let statusHtml = '';
+
+            if (isClockedIn) {
+                statusHtml = `<span class="status-badge status-in">Clocked In (${activeSession.timeIn})</span>`;
+                buttonHtml = `<button class="btn-danger" onclick="clockOut(${activeSession.id})">Clock Out</button>`;
+            } else {
+                statusHtml = `<span class="status-badge status-out">Off Shift</span>`;
+                buttonHtml = `<button class="btn-success" onclick="clockIn('${name}')">Clock In</button>`;
+            }
+
+            div.innerHTML = `
+                <div class="tailor-info">
+                    <h3>${name}</h3>
+                    <p>Role: Tailor</p>
+                </div>
+                <div style="display:flex; align-items:center; gap:15px;">
+                    ${statusHtml}
+                    <div class="actions">
+                        ${buttonHtml}
+                    </div>
+                </div>
+            `;
+            list.appendChild(div);
+        });
+    }
+
+    // Renders the Manage tab list
+    function renderManageList() {
+        const list = document.getElementById('removeTailorList');
+        list.innerHTML = '';
+
+        if (tailors.length === 0) {
+            list.innerHTML = '<p style="color:#888;">Tidak ada karyawan.</p>';
+            return;
+        }
+
+        tailors.forEach((name, index) => {
+            const div = document.createElement('div');
+            div.style.display = 'flex';
+            div.style.justifyContent = 'space-between';
+            div.style.marginBottom = '10px';
+            div.style.padding = '10px';
+            div.style.background = '#f9f9f9';
+            div.style.borderRadius = '4px';
+            
+            div.innerHTML = `
+                <span>${name}</span>
+                <button class="btn-danger" style="padding:5px 10px;" onclick="removeTailor(${index})">Remove</button>
+            `;
+            list.appendChild(div);
+        });
+    }
+
+    // Renders the History table
+    function renderHistory() {
+        const tbody = document.getElementById('historyTableBody');
+        tbody.innerHTML = '';
+
+        // Sort records by date (newest first)
+        const sortedRecords = [...records].reverse();
+
+        sortedRecords.forEach(rec => {
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+                <td>${rec.name}</td>
+                <td>${rec.date}</td>
+                <td>${rec.timeIn}</td>
+                <td>${rec.timeOut || '-'}</td>
+            `;
+            tbody.appendChild(tr);
+        });
+    }
+
+    // --- Utility Functions ---
+
+    function formatDate(date) {
+        return date.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+    }
+
+    function formatTime(date) {
+        return date.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+    }
+
+    function updateClock() {
+        const now = new Date();
+        document.getElementById('currentDate').innerText = formatDate(now);
+        document.getElementById('currentTime').innerText = formatTime(now);
+    }
+
+    // Tab Switching Logic
+    function openTab(evt, tabName) {
+        const tabContent = document.getElementsByClassName("tab-content");
+        for (let i = 0; i < tabContent.length; i++) {
+            tabContent[i].style.display = "none";
+        }
+
+        const tabLinks = document.getElementsByClassName("tab-link");
+        for (let i = 0; i < tabLinks.length; i++) {
+            tabLinks[i].className = tabLinks[i].className.replace(" active", "");
+        }
+
+        document.getElementById(tabName).style.display = "block";
+        evt.currentTarget.className += " active";
+    }
+
+    // --- Initialization ---
+    window.onload = function() {
+        renderAll();
+        updateClock();
+        setInterval(updateClock, 1000); // Update clock every second
+    };
+
+</script>
+
+</body>
+</html>

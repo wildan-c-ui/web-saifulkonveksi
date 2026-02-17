@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saiful Konveksi | Premium Tailoring</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        /* --- CSS Variables for Theme --- */
+        :root {
+            --primary-color: #d4af37; /* Gold */
+            --secondary-color: #1a1a1a; /* Dark Charcoal */
+            --bg-color: #f9f9f9;
+            --text-color: #333;
+            --light-text: #fff;
+            --font-heading: 'Playfair Display', serif;
+            --font-body: 'Lato', sans-serif;
+        }
+
+        /* --- Global Reset --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: var(--font-body); line-height: 1.6; color: var(--text-color); background-color: var(--bg-color); }
+        a { text-decoration: none; color: inherit; transition: 0.3s; }
+        ul { list-style: none; }
+        img { width: 100%; display: block; }
+
+        /* --- Utility Classes --- */
+        .container { width: 90%; max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: var(--primary-color);
+            color: var(--secondary-color);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-radius: 2px;
+            border: 2px solid var(--primary-color);
+            cursor: pointer;
+        }
+        .btn:hover { background-color: transparent; color: var(--primary-color); }
+        .btn-light { background-color: transparent; color: var(--light-text); border-color: var(--light-text); }
+        .btn-light:hover { background-color: var(--light-text); color: var(--secondary-color); }
+
+        .section-title {
+            font-family: var(--font-heading);
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+        .section-title::after { content: ''; display: block; width: 60px; height: 3px; background-color: var(--primary-color); margin: 15px auto 0; }
+
+        /* --- Header & Navigation --- */
+        header { background-color: var(--secondary-color); position: fixed; width: 100%; z-index: 1000; top: 0; }
+        nav { display: flex; justify-content: space-between; align-items: center; height: 80px; }
+        .logo { font-family: var(--font-heading); font-size: 1.8rem; color: var(--light-text); font-weight: 700; }
+        .logo span { color: var(--primary-color); }
+        .nav-links { display: flex; gap: 30px; }
+        .nav-links a { color: #ccc; font-weight: 400; font-size: 0.95rem; text-transform: uppercase; letter-spacing: 1px; }
+        .nav-links a:hover { color: var(--primary-color); }
+        .menu-toggle { display: none; font-size: 1.5rem; color: white; cursor: pointer; }
+
+        /* --- Hero Section --- */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1594938298603-c8148c4dae35?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover; background-position: center;
+            display: flex; align-items: center; text-align: center; color: var(--light-text);
+        }
+        .hero-content h1 { font-family: var(--font-heading); font-size: 4rem; margin-bottom: 20px; animation: fadeInUp 1s ease; }
+        .hero-content p { font-size: 1.2rem; margin-bottom: 30px; font-weight: 300; animation: fadeInUp 1s ease 0.2s backwards; }
+
+        /* --- Services Section (Elegant Design) --- */
+        #services { padding: 100px 0; background-color: #fff; }
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; }
+        
+        .service-card {
+            text-align: center;
+            padding: 40px 30px;
+            background: #fff;
+            border: none;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            border-top: 4px solid var(--primary-color);
+            border-radius: 5px;
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+        .service-card:hover { transform: translateY(-15px); box-shadow: 0 20px 40px rgba(0,0,0,0.1); }
+        
+        .icon-box {
+            width: 80px; height: 80px;
+            margin: 0 auto 30px auto;
+            border: 2px solid var(--primary-color);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 2rem; color: var(--primary-color);
+            background-color: transparent;
+            transition: all 0.4s ease;
+        }
+        .service-card:hover .icon-box { background-color: var(--primary-color); color: #fff; transform: rotate(360deg); }
+        
+        .service-card h3 { font-family: var(--font-heading); font-size: 1.5rem; margin-bottom: 15px; color: var(--secondary-color); letter-spacing: 1px; font-weight: 700; }
+        .service-card p { color: #666; font-size: 0.95rem; line-height: 1.8; }
+
+        /* --- CATALOG SECTION --- */
+        #catalog { padding: 100px 0; background-color: var(--bg-color); }
+        .catalog-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; }
+        .product-card { background: #fff; overflow: hidden; position: relative; box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+        .product-img-wrapper { overflow: hidden; height: 350px; }
+        .product-img-wrapper img { height: 100%; width: 100%; object-fit: cover; transition: transform 0.5s ease; }
+        .product-card:hover img { transform: scale(1.1); }
+        .product-info { padding: 20px; text-align: center; }
+        .product-info h3 { font-family: var(--font-heading); font-size: 1.4rem; margin-bottom: 5px; color: var(--secondary-color); }
+        .product-info .price { color: var(--primary-color); font-weight: 700; font-size: 1.1rem; margin-bottom: 15px; }
+        .product-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(26, 26, 26, 0.7); display: flex; align-items: center; justify-content: center; opacity: 0; transition: opacity 0.3s ease; }
+        .product-card:hover .product-overlay { opacity: 1; }
+
+        /* --- About Section --- */
+        #about { padding: 100px 0; background-color: #fff; }
+        .about-flex { display: flex; flex-wrap: wrap; align-items: center; gap: 50px; }
+        .about-img { flex: 1; min-width: 300px; position: relative; }
+        .about-img img { border: 5px solid var(--bg-color); box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+        .about-content { flex: 1; min-width: 300px; }
+        .about-content h2 { font-family: var(--font-heading); font-size: 2.5rem; margin-bottom: 20px; }
+
+        /* --- Contact Section --- */
+        #contact { padding: 100px 0; background-color: var(--secondary-color); color: var(--light-text); }
+        #contact .section-title { color: var(--light-text); }
+        .contact-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 50px; }
+        .contact-form input, .contact-form textarea { width: 100%; padding: 15px; margin-bottom: 20px; background: #333; border: none; color: white; border-radius: 4px; }
+        .contact-form input:focus, .contact-form textarea:focus { outline: 2px solid var(--primary-color); }
+        .contact-info h3 { font-family: var(--font-heading); font-size: 1.8rem; margin-bottom: 20px; color: var(--primary-color); }
+        .contact-info p { margin-bottom: 15px; }
+
+        /* --- Footer --- */
+        footer { background-color: #111; color: #777; text-align: center; padding: 20px 0; font-size: 0.9rem; }
+
+        /* --- Animations --- */
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* --- Mobile Responsiveness --- */
+        @media (max-width: 768px) {
+            .menu-toggle { display: block; }
+            .nav-links { position: absolute; top: 80px; left: 0; width: 100%; background: var(--secondary-color); flex-direction: column; text-align: center; padding: 20px 0; gap: 15px; display: none; }
+            .nav-links.active { display: flex; }
+            .hero-content h1 { font-size: 2.5rem; }
+            .section-title { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <header>
+        <nav class="container">
+            <div class="logo">Saiful <span>Konveksi</span></div>
+            <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Dasboard</a></li>
+                <li><a href="#services">Layanan</a></li>
+                <li><a href="#catalog">Katalog</a></li>
+                <li><a href="#about">Tentang</a></li>
+                <li><a href="#contact">Kontak kami</a></li>
+            </ul>
+            <a href="login.html" class="btn">Login</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container hero-content">
+            <h1>The Art of Tailoring</h1>
+            <p>Melayani Pembuatan Sragam Sekolah.</p>
+            <a href="#catalog" class="btn">Lihat Katalog</a>
+        </div>
+    </section>
+
+    <!-- Services Section (Elegant) -->
+    <section id="services">
+        <div class="container">
+            <h2 class="section-title">Kami Melayani</h2>
+            <div class="services-grid">
+                <!-- Service 1 -->
+                <div class="service-card">
+                    <div class="icon-box">✂️</div>
+                    <h3>Jasa Menjahit</h3>
+                    <p>Jasa Menjahit kami melayani pembuatan dan perbaikan berbagai jenis pakaian dengan hasil rapi, ukuran pas, dan tepat waktu. Kami menerima jahit pakaian baru, permak, serta pesanan seragam dengan kualitas bahan dan jahitan yang terjamin.</p>
+                </div>
+                <!-- Service 2 -->
+                <div class="service-card">
+                    <div class="icon-box">🧵</div>
+                    <h3>Permak</h3>
+                    <p>Jasa permak kami melayani perbaikan dan penyesuaian pakaian agar lebih pas dan nyaman dipakai, seperti mengecilkan atau membesarkan ukuran, memendekkan panjang, serta mengganti resleting atau kancing dengan hasil rapi dan cepat.</p>
+                </div>
+                <!-- Service 3 -->
+                <div class="service-card">
+                    <div class="icon-box">👔</div>
+                    <h3>Modifikasi Dan Perbaikan</h3>
+                    <p>Jasa modifikasi dan perbaikan pakaian kami melayani perubahan model pakaian lama agar tampil lebih menarik, serta memperbaiki jahitan, sobekan, atau bagian rusak dengan hasil rapi dan nyaman digunakan.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CATALOG SECTION -->
+    <section id="catalog">
+        <div class="container">
+            <h2 class="section-title">Katalog</h2>
+            <div class="catalog-grid">
+                <div class="product-card">
+                    <div class="product-img-wrapper"><img src="seragamsma.jpg" alt="Classic Navy Suit"></div>
+                    <div class="product-info"><h3>Seragam SMA</h3><div class="price">Rp.250.000</div></div>
+                    <div class="product-overlay"><a href="#contact" class="btn btn-light">Pesan Sekarang</a></div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img-wrapper"><img src="seragamsmp.jpg" alt="Modern Charcoal Tuxedo"></div>
+                    <div class="product-info"><h3>Seragam SMP</h3><div class="price">Rp.250.000</div></div>
+                    <div class="product-overlay"><a href="#contact" class="btn btn-light">Pesan Sekarang</a></div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img-wrapper"><img src="seragamsd2.jpg" alt="Pinstripe Business Suit"></div>
+                    <div class="product-info"><h3>Seragam SD</h3><div class="price">Rp.250.000</div></div>
+                    <div class="product-overlay"><a href="#contact" class="btn btn-light">Pesan Sekarang</a></div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img-wrapper"><img src="betsma.jpg" alt="Tailored White Shirt"></div>
+                    <div class="product-info"><h3>Bet SMA</h3><div class="price">Rp.25.000</div></div>
+                    <div class="product-overlay"><a href="#contact" class="btn btn-light">Pesan Sekarang</a></div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img-wrapper"><img src="betsmp.jpg" alt="Casual Linen Blazer"></div>
+                    <div class="product-info"><h3>Bet SMP</h3><div class="price">Rp.25.000</div></div>
+                    <div class="product-overlay"><a href="#contact" class="btn btn-light">Pesan Sekarang</a></div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img-wrapper"><img src="betsd.jpg" alt="Velvet Dinner Jacket"></div>
+                    <div class="product-info"><h3>Bet SD</h3><div class="price">Rp.25.000</div></div>
+                    <div class="product-overlay"><a href="#contact" class="btn btn-light">Pesan Sekarang</a></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="container about-flex">
+            <div class="about-img">
+                <img src="mesinjahit.jpg" alt="Tailor at work">
+            </div>
+            <div class="about-content">
+                <h2>Berdiri Sejak Tahun 1990</h2>
+                <p style="text-align: justify;">Kami telah berpengalaman dalam bidang menjahit selama lebih dari 30 tahun, dengan hasil kerja yang rapi, berkualitas, serta dipercaya oleh berbagai pelanggan dari waktu ke waktu..</>
+                </p><br>
+                <p style="text-align: justify;">Kami telah menjalin kerja sama dengan berbagai sekolah dalam pembuatan seragam dan bet, dengan mengutamakan kualitas bahan, kerapian jahitan, serta ketepatan waktu pengerjaan.</p>
+                <br>
+                <a href="#services" class="btn">Lihat Pesanan</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="container">
+            <h2 class="section-title">Kontak Kami</h2>
+            <div class="contact-container">
+                <div class="contact-form">
+                    <form>
+                        <input type="text" placeholder="Your Name" required>
+                        <input type="email" placeholder="Your Email" required>
+                        <input type="text" placeholder="Subject (e.g., Suit Alteration)">
+                        <textarea rows="5" placeholder="Your Message" required></textarea>
+                        <button type="submit" class="btn" style="border: none; cursor: pointer;">Send Message</button>
+                    </form>
+                </div>
+                <div class="contact-info">
+                    <h3>Kunjungi Kami</h3>
+                    <br>📍 Dusun Nglaos, Desa Jatinom
+                        </br> Kecamatan Kanigoro, Kabupaten  Blitar</p>
+                    <p>📞 0823452353</p>
+                    <p>✉️ saifulkonveksi@gmail.com</p>
+                    <p><strong>Buka Jam:</strong><br>Senin - Jumat: 9:00 AM - 7:00 PM<br>Sat: 10:00 AM - 5:00 PM<br>Minggu: Tutup</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026. Universitas Islam Balitar.</p>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            const navLinks = document.getElementById('navLinks');
+            navLinks.classList.toggle('active');
+        }
+    </script>
+</body>
+</html>

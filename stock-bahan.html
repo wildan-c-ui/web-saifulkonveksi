@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Website CRUD Table</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f4f9;
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 240px;
+            background-color: #343a40;
+            color: white;
+            padding: 20px;
+        }
+
+        /* Profile Section */
+        .profile {
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 1px solid #495057;
+            padding-bottom: 20px;
+        }
+
+        .profile img {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            margin-bottom: 10px;
+            border: 2px solid #6c757d;
+        }
+
+        .profile h3 {
+            font-size: 16px;
+            margin-bottom: 4px;
+        }
+
+        .profile p {
+            font-size: 13px;
+            color: #adb5bd;
+        }
+
+        /* Sidebar Menu */
+        .sidebar h2 {
+            font-size: 18px;
+            margin-bottom: 15px;
+        }
+
+        .sidebar a {
+            display: block;
+            color: #ddd;
+            text-decoration: none;
+            padding: 10px;
+            border-radius: 4px;
+            margin-bottom: 8px;
+            transition: background 0.3s;
+        }
+
+        .sidebar a:hover {
+            background-color: #495057;
+        }
+
+        /* Main Content */
+        .content {
+            flex: 1;
+            padding: 30px;
+        }
+
+        .table-container {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            max-width: 900px;
+            margin: auto;
+        }
+
+        .table-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background-color: #f8f9fa;
+            color: #555;
+        }
+
+        tr:hover {
+            background-color: #f1f1f1;
+        }
+
+        button {
+            border: none;
+            padding: 8px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .btn-create {
+            background-color: #28a745;
+            color: white;
+        }
+
+        .btn-update {
+            background-color: #007bff;
+            color: white;
+        }
+
+        .btn-delete {
+            background-color: #dc3545;
+            color: white;
+        }
+
+        .actions {
+            display: flex;
+            gap: 5px;
+            justify-content: flex-end;
+        }
+    </style>
+</head>
+<body>
+
+<div class="layout">
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+
+        <!-- Profile Login -->
+        <div class="profile">
+            <img src="https://i.imgur.com/6VBx3io.png" alt="Profile">
+            <h3>Wildan Nada</h3>
+            <p>Admin</p>
+        </div>
+
+        <!-- Menu -->
+        <a href="coba.html">Dashboard</a>
+        <a href="#">Data Stok</a>
+        <a href="absensi-4.html">Absensi</a>
+        <a href="login.html">Logout</a>
+    </div>
+
+    <!-- Main Content -->
+    <div class="content">
+        <div class="table-container">
+            <div class="table-header">
+                <h2>Data Stok Bahan Baku</h2>
+                <button class="btn-create">+ Tambah Barang</button>
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nama</th>
+                        <th>Detail Barang</th>
+                        <th>Jumlah Barang</th>
+                        <th style="text-align:right;">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                <!-- Row 1 --> <tr> <td>1</td>
+                <td>Kain Seragam</td>
+                <td>Seragam SD</td> 
+                <td>1 Roll</td> <td> 
+                    <div class="actions"> <button class="btn-update">Edit</button> 
+                    <button class="btn-delete">Delete</button> 
+                </div> </td> </tr> <!-- Row 2 --> <tr> <td>2</td> <td>Benang jahit</td> <td>Benang warna biru</td> <td>1 Roll</td> <td> <div class="actions"> <button class="btn-update">Edit</button> <button class="btn-delete">Delete</button> </div> </td> </tr> <!-- Row 3 --> <tr> <td>3</td> <td>Kancing Baju</td> <td>Kancing Baju SD</td> <td>1 Roll</td> <td> <div class="actions"> <button class="btn-update">Edit</button> <button class="btn-delete">Delete</button> </div> </td> </tr> <tr> <td>4</td> <td>Kain Brokat</td> <td>Brokat bordir, warna gold</td> <td>10 meter</td> <td> <div class="actions"> <button class="btn-update">Edit</button> <button class="btn-delete">Delete</button> </div> </td> </tr> <tr> <td>4</td> <td>Kain Tile</td> <td>Tile halus, warna putih</td> <td>20 meter</td> <td> <div class="actions"> <button class="btn-update">Edit</button> <button class="btn-delete">Delete</button> </div> </td> </tr> <tr> <td>5</td> <td>Benang Obraas</td> <td>Benang polyyester,warna hitam</td> <td>30 gulung</td> <td> <div class="actions"> <button class="btn-update">Edit</button> <button class="btn-delete">Delete</button> </div> </td> </tr> <tr> <td>6</td> <td>Resleting</td> <td>Resleting nylon 20cm, warna hitam</td> <td>40 pcs</td> <td> <div class="actions"> <button class="btn-update">Edit</button> <button class="btn-delete">Delete</button> </div> </td> </tr> <tr> <td>7</td> <td>Karet Pinggang</td> <td>Karet elasstis lebar 3cm</td> <td>35 meter</td> <td> <div class="actions"> <button class="btn-update">Edit</button> <button class="btn-delete">Delete</button> </div> </td> </tr> <tr> <td>8</td> <td>Pita Satin</td> <td>Pita Satin lebar 2cm, warna pink</td> <td>15 roll</td> <td> <div class="actions"> <button class="btn-update">Edit</button> <button class="btn-delete">Delete</button> </div> </td> </tr> <tr> <td>9</td> <td>Furing</td> <td>Furing tipis, warna krem</td> <td>22 meter</td> <td> <div class="actions"> <button class="btn-update">Edit</button> <button class="btn-delete">Delete</button> </div> </td> </tr> <tr> <td>10</td> <td>Kain Denin</td> <td>Denin stretch, warna biru tua</td> <td>12 meter</td> <td> <div class="actions"> <button class="btn-update">Edit</button> <button class="btn-delete">Delete</button> </div> </td>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>
